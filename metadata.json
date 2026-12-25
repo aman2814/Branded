@@ -1,0 +1,6 @@
+{
+  "name": "The Brand Counter",
+  "description": "A minimalist, ego-driven brand leaderboard built around a giant counter. Outbid the leader or lock #1 for an hour.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

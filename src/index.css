@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Editorial gradient ink for the giant counter */
+.counter-gradient {
+  background-image: linear-gradient(125deg, #0f172a 0%, #0f766e 42%, #0284c7 82%, #0d9488 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-drift 10s ease-in-out infinite;
+}
+
+/* Subtle architectural grid wash behind hero */
+.studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 39, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.032) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 20%, #000 10%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 20%, #000 10%, transparent 100%);
+}
+
+/* Faded edges for the infinite ticker marquee */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+@keyframes gradient-drift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes aura-drift-a {
+  0%, 100% {
+    transform: translate(-18%, -12%) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate(12%, 8%) scale(1.12);
+    opacity: 0.56;
+  }
+}
+
+@keyframes aura-drift-b {
+  0%, 100% {
+    transform: translate(16%, 10%) scale(1.06);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate(-14%, -10%) scale(0.95);
+    opacity: 0.52;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes counter-bump {
+  0% {
+    transform: translateY(10px) scale(0.94);
+    opacity: 0.35;
+  }
+  58% {
+    transform: translateY(-2px) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes leader-flash {
+  0% {
+    background-color: #ccfbf1;
+  }
+  100% {
+    background-color: #f0fdfa;
+  }
+}
+
+@keyframes page-pulse {
+  0% {
+    opacity: 0.16;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-cw 28s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-ccw 20s linear infinite;
+}
+
+.animate-aura-a {
+  animation: aura-drift-a 12s ease-in-out infinite;
+}
+
+.animate-aura-b {
+  animation: aura-drift-b 15s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.animate-counter-bump {
+  animation: counter-bump 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-leader-flash {
+  animation: leader-flash 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-page-pulse {
+  animation: page-pulse 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-in {
+  animation: modal-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: backdrop-in 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .counter-gradient,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-aura-a,
+  .animate-aura-b,
+  .animate-marquee,
+  .animate-counter-bump,
+  .animate-leader-flash,
+  .animate-page-pulse,
+  .animate-modal-in,
+  .animate-backdrop-in {
+    animation: none !important;
+  }
+}
